@@ -3,61 +3,71 @@
   "code": "HARTSHORNE",
   "reward": "Amuleto \"Bunny Ride\"",
   "until": "2027-01-01",
-  "img": "https://deadbydaylight.wiki.gg/images/thumb/WAF_005.png/230px-WAF_005.png"
+  "img": "https://deadbydaylight.wiki.gg/images/thumb/WAF_005.png/230px-WAF_005.png",
+  "added": "2026-11-30"
  },
  {
   "code": "NOTTODAY",
   "reward": "Amuleto \"Spiked Bat\"",
   "until": "2026-12-06",
-  "img": "https://deadbydaylight.wiki.gg/images/thumb/OML_001.png/230px-OML_001.png"
+  "img": "https://deadbydaylight.wiki.gg/images/thumb/OML_001.png/230px-OML_001.png",
+  "added": "2026-11-06"
  },
  {
   "code": "DBDXHS",
   "reward": "200.000 puntos de sangre",
   "until": "2026-12-31",
-  "img": "img/currency/IconCurrency_bloodpoints.webp"
+  "img": "img/currency/IconCurrency_bloodpoints.webp",
+  "added": "2026-10-30"
  },
  {
   "code": "DBDXHH",
   "reward": "200.000 puntos de sangre",
   "until": "2026-12-31",
-  "img": "img/currency/IconCurrency_bloodpoints.webp"
+  "img": "img/currency/IconCurrency_bloodpoints.webp",
+  "added": "2026-10-30"
  },
  {
   "code": "DBDDY",
   "reward": "200.000 puntos de sangre",
   "until": "2026-12-31",
-  "img": "img/currency/IconCurrency_bloodpoints.webp"
+  "img": "img/currency/IconCurrency_bloodpoints.webp",
+  "added": "2026-10-30"
  },
  {
   "code": "ROADTRIP",
   "reward": "Torso \"Dark Bomber\" para Shane Wiigwaas",
   "until": "2027-10-01",
-  "img": "https://deadbydaylight.wiki.gg/images/thumb/S53_Torso01_04.png/230px-S53_Torso01_04.png"
+  "img": "https://deadbydaylight.wiki.gg/images/thumb/S53_Torso01_04.png/230px-S53_Torso01_04.png",
+  "added": "2026-09-21"
  },
  {
   "code": "GRASPINGTHEDARKNESS",
   "reward": "Estandarte \"Grasping Hallway\" + insignia \"Eyes in the Darkness\"",
   "until": null,
-  "img": "https://deadbydaylight.wiki.gg/images/thumb/T_UI_NA_BNR_04_icon.png/230px-T_UI_NA_BNR_04_icon.png"
+  "img": "https://deadbydaylight.wiki.gg/images/thumb/T_UI_NA_BNR_04_icon.png/230px-T_UI_NA_BNR_04_icon.png",
+  "added": "2026-06-26"
  },
  {
   "code": "IFLOOKSCOULDCHILL",
   "reward": "Cosméticos de asesino \"Frosty Eyes\"",
   "until": null,
-  "img": "https://deadbydaylight.wiki.gg/images/thumb/K30_Head01_WinterEvent2022.png/230px-K30_Head01_WinterEvent2022.png"
+  "img": "https://deadbydaylight.wiki.gg/images/thumb/K30_Head01_WinterEvent2022.png/230px-K30_Head01_WinterEvent2022.png",
+  "added": "2024-12-20"
  },
  {
   "code": "BDGPRIDE",
   "reward": "Insignia del orgullo",
   "until": null,
-  "img": "https://static.wikia.nocookie.net/deadbydaylight_gamepedia_en/images/9/92/BA_BDG_13.png/revision/latest/scale-to-width-down/256"
+  "img": "https://static.wikia.nocookie.net/deadbydaylight_gamepedia_en/images/9/92/BA_BDG_13.png/revision/latest/scale-to-width-down/256",
+  "added": "2024-06-12"
  },
  {
   "code": "BDGPRG",
   "reward": "Insignia del orgullo progresista",
   "until": null,
-  "img": "https://static.wikia.nocookie.net/deadbydaylight_gamepedia_en/images/8/8d/BA_BDG_14.png/revision/latest/scale-to-width-down/256"
+  "img": "https://static.wikia.nocookie.net/deadbydaylight_gamepedia_en/images/8/8d/BA_BDG_14.png/revision/latest/scale-to-width-down/256",
+  "added": "2024-06-12"
  },
  {
   "code": "BDGL",
@@ -69,13 +79,15 @@
   "code": "BDGM",
   "reward": "Insignia MLM",
   "until": null,
-  "img": "https://static.wikia.nocookie.net/deadbydaylight_gamepedia_en/images/2/2c/BA_BDG_16.png/revision/latest/scale-to-width-down/256"
+  "img": "https://static.wikia.nocookie.net/deadbydaylight_gamepedia_en/images/2/2c/BA_BDG_16.png/revision/latest/scale-to-width-down/256",
+  "added": "2024-06-12"
  },
  {
   "code": "BDGB",
   "reward": "Insignia bisexual",
   "until": null,
-  "img": "https://static.wikia.nocookie.net/deadbydaylight_gamepedia_en/images/7/72/BA_BDG_17.png/revision/latest/scale-to-width-down/256"
+  "img": "https://static.wikia.nocookie.net/deadbydaylight_gamepedia_en/images/7/72/BA_BDG_17.png/revision/latest/scale-to-width-down/256",
+  "added": "2024-06-12"
  },
  {
   "code": "BDGP",
@@ -87,13 +99,15 @@
   "code": "BDGT",
   "reward": "Insignia trans",
   "until": null,
-  "img": "https://static.wikia.nocookie.net/deadbydaylight_gamepedia_en/images/b/b5/BA_BDG_20.png/revision/latest/scale-to-width-down/256"
+  "img": "https://static.wikia.nocookie.net/deadbydaylight_gamepedia_en/images/b/b5/BA_BDG_20.png/revision/latest/scale-to-width-down/256",
+  "added": "2024-06-12"
  },
  {
   "code": "BDGGQ",
   "reward": "Insignia genderqueer",
   "until": null,
-  "img": "https://static.wikia.nocookie.net/deadbydaylight_gamepedia_en/images/8/8e/BA_BDG_24.png/revision/latest/scale-to-width-down/256"
+  "img": "https://static.wikia.nocookie.net/deadbydaylight_gamepedia_en/images/8/8e/BA_BDG_24.png/revision/latest/scale-to-width-down/256",
+  "added": "2024-06-12"
  },
  {
   "code": "BDGGF",
@@ -129,7 +143,8 @@
   "code": "BDGPA",
   "reward": "Insignia poliamor",
   "until": null,
-  "img": "https://static.wikia.nocookie.net/deadbydaylight_gamepedia_en/images/8/8f/BA_BDG_29.png/revision/latest/scale-to-width-down/256"
+  "img": "https://static.wikia.nocookie.net/deadbydaylight_gamepedia_en/images/8/8f/BA_BDG_29.png/revision/latest/scale-to-width-down/256",
+  "added": "2024-06-12"
  },
  {
   "code": "BDGAS",
@@ -303,6 +318,7 @@
   "code": "REDDIT1MIL",
   "reward": "Insignia \"8-bit Crow\"",
   "img": "https://deadbydaylight.wiki.gg/images/thumb/DO_BDG_18.png/230px-DO_BDG_18.png?271796",
-  "until": null
+  "until": null,
+  "added": "2024-07-03"
  }
 ]

@@ -32,14 +32,15 @@ async function get(url) {
 
 // ---------- nightlight.gg ----------
 // "1 January 27" / "6 December" -> "2027-01-01" / próxima fecha con ese día y mes
-function nlDate(s) {
+function nlDate(s, past = false) { // past: fecha de alta (nunca en el futuro)
   const m = s.trim().match(/^(\d{1,2}) ([A-Za-z]+)(?: (\d{2,4}))?$/);
   const mo = m && MONTHS.indexOf(m[2].toLowerCase());
   if (!m || mo < 0) return null;
   let y = m[3] ? +m[3] : new Date().getUTCFullYear();
   if (y < 100) y += 2000;
   let d = new Date(Date.UTC(y, mo, +m[1]));
-  if (!m[3] && ymd(d) < ymd(new Date(Date.now() - 180 * 864e5))) d = new Date(Date.UTC(y + 1, mo, +m[1]));
+  if (!m[3] && past && ymd(d) > ymd(new Date())) d = new Date(Date.UTC(y - 1, mo, +m[1]));
+  if (!m[3] && !past && ymd(d) < ymd(new Date(Date.now() - 180 * 864e5))) d = new Date(Date.UTC(y + 1, mo, +m[1]));
   return ymd(d);
 }
 async function readNightlight() {
@@ -47,11 +48,11 @@ async function readNightlight() {
   const html = require('child_process').execFileSync('curl', ['-sfL', '--max-time', '30', '-A', UA['User-Agent'], 'https://nightlight.gg/codes'], { encoding: 'utf8', maxBuffer: 2e7 });
   const active = {}, expired = new Set();
   // Cada tarjeta: título, <div class="_code_... [_expired_...]">CODIGO</div>, y "Expires: 6 December" / "Expires: N/A" / "Expired 25 November"
-  for (const m of html.matchAll(/_title_[^"]*">([\s\S]*?)<\/div>[\s\S]*?class="(_code_[^"]*)">([A-Z0-9]+)<([\s\S]*?)Added:/g)) {
-    const [, rawTitle, cls, code, rest] = m;
+  for (const m of html.matchAll(/_title_[^"]*">([\s\S]*?)<\/div>[\s\S]*?class="(_code_[^"]*)">([A-Z0-9]+)<([\s\S]*?)Added: (?:<!-- -->)?([^<]+)/g)) {
+    const [, rawTitle, cls, code, rest, addedTxt] = m;
     if (/_expired/.test(cls) || /Expired/.test(rest)) { expired.add(code); continue; }
     const exp = rest.match(/Expires: (?:<!-- -->)?([^<]+)/)?.[1].trim();
-    active[code] = { title: clean(rawTitle).replace(/^New:\s*/, ''), until: exp && exp !== 'N/A' ? nlDate(exp) : null };
+    active[code] = { title: clean(rawTitle).replace(/^New:\s*/, ''), until: exp && exp !== 'N/A' ? nlDate(exp) : null, added: nlDate(addedTxt, true) };
   }
   if (Object.keys(active).length < 3) throw new Error('nightlight: no se encontraron códigos (¿cambió la página?)');
   return { active, expired };
@@ -115,17 +116,19 @@ async function main() {
   for (const c of codes) {
     if (nl?.active[c.code]) c.until = nl.active[c.code].until; // nightlight lo da activo: su fecha (o null si no vence)
     else if (wiki[c.code]?.end) c.until = wiki[c.code].end;
+    // Fecha de alta: la de nightlight o el inicio en la wiki (si no hay, el código se considera antiguo)
+    c.added ||= nl?.active[c.code]?.added || wiki[c.code]?.start || undefined;
   }
   // Nuevos desde nightlight (activos)
   for (const [code, info] of Object.entries(nl?.active || {})) {
     if (have.has(code) || (info.until && info.until < today)) continue;
-    const e = { ...newEntry(code, info, wiki[code]), until: info.until || null };
+    const e = { ...newEntry(code, info, wiki[code]), until: info.until || null, added: info.added || today };
     codes.push(e); have.set(code, e); added.push(code);
   }
   // Nuevos que solo están en la wiki: solo si tienen fecha de fin clara y vigente
   for (const [code, w] of Object.entries(wiki)) {
     if (have.has(code) || nl?.expired.has(code) || !w.end || w.end < today || (w.start && w.start > today) || !w.items.length) continue;
-    const e = { ...newEntry(code, null, w), until: w.end };
+    const e = { ...newEntry(code, null, w), until: w.end, added: w.start || today };
     codes.push(e); have.set(code, e); added.push(code);
   }
   // Vencidos
