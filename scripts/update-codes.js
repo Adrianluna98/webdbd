@@ -113,8 +113,8 @@ async function main() {
 
   // Fechas de vencimiento: manda nightlight; si no la tiene, la wiki.
   for (const c of codes) {
-    const until = nl?.active[c.code]?.until || wiki[c.code]?.end;
-    if (until) c.until = until;
+    if (nl?.active[c.code]) c.until = nl.active[c.code].until; // nightlight lo da activo: su fecha (o null si no vence)
+    else if (wiki[c.code]?.end) c.until = wiki[c.code].end;
   }
   // Nuevos desde nightlight (activos)
   for (const [code, info] of Object.entries(nl?.active || {})) {
